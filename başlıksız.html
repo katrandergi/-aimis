@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Katran Dergi</title>
+<style>
+    :root{
+        --bg:#fbfbfb;
+        --card:#ffffff;
+        --ink:#222;
+        --muted:#6b6b6b;
+        --accent:#b20000; /* kırmızı karanfil tonu */
+        --maxwidth:900px;
+        --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+        margin:0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #fbfbfb 0%, #f2f2f6 100%);
+        color:var(--ink);
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        padding:24px 12px;
+        display:flex;
+        justify-content:center;
+    }
+
+    .site{
+        width:100%;
+        max-width:var(--maxwidth);
+    }
+
+    header{
+        background:linear-gradient(90deg,#111 0%, #2b2b2b 100%);
+        color:white;
+        padding:20px;
+        border-radius:var(--radius);
+        box-shadow:0 6px 18px rgba(15,15,15,0.12);
+        margin-bottom:18px;
+    }
+    header .top{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+    }
+    h1{font-size:1.3rem; letter-spacing:0.6px; margin:0}
+    .tag{font-size:0.85rem; color:#ddd; opacity:0.9}
+
+    nav{margin-top:12px}
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:12px;
+        justify-content:center;
+        padding:0;
+        margin:0;
+        flex-wrap:wrap;
+    }
+    nav a{
+        color:#fff;
+        text-decoration:none;
+        font-weight:600;
+        padding:8px 12px;
+        border-radius:8px;
+        transition:all .18s;
+        cursor:pointer;
+    }
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    main{
+        margin-top:10px;
+    }
+
+    .hero{
+        background:var(--card);
+        padding:18px;
+        border-radius:var(--radius);
+        box-shadow:0 6px 18px rgba(20,20,20,0.06);
+        text-align:center;
+    }
+    .hero h2{color:var(--accent); margin-bottom:10px; font-size:1.1rem}
+    .btn{
+        display:inline-block;
+        border:none;
+        background:var(--accent);
+        color:white;
+        padding:10px 16px;
+        border-radius:10px;
+        font-weight:700;
+        cursor:pointer;
+        box-shadow:0 6px 14px rgba(178,0,0,0.18);
+    }
+    .meta{margin-top:8px;color:var(--muted);font-size:0.9rem}
+
+    .flower{
+        text-align:center;
+        margin:18px 0;
+    }
+    .flower img{width:84px; height:auto; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:14px;
+        margin-bottom:18px;
+    }
+    .card{
+        background:var(--card);
+        padding:14px;
+        border-radius:12px;
+        box-shadow:0 6px 18px rgba(20,20,20,0.04);
+        cursor:pointer;
+        transition:transform .15s, box-shadow .15s;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 14px 36px rgba(18,18,18,0.08)}
+    .card h3{color:var(--ink); margin:0 0 8px 0; font-size:1rem}
+    .card p{color:var(--muted); font-size:0.95rem; line-height:1.5; margin:0}
+
+    .contact{
+        background:linear-gradient(180deg,#f7f7f9,#fff);
+        padding:14px;
+        border-radius:12px;
+        box-shadow:0 6px 18px rgba(20,20,20,0.03);
+    }
+    .contact h3{margin-top:0;color:var(--accent)}
+    .contact p{color:var(--muted); margin:8px 0}
+
+    footer{
+        margin-top:20px;
+        text-align:center;
+        color:var(--muted);
+        font-size:0.9rem;
+    }
+
+    /* Modal genel */
+    .modal{
+        position:fixed;
+        inset:0;
+        display:none;
+        background:rgba(0,0,0,0.72);
+        z-index:9999;
+        padding:28px 12px;
+        overflow:auto;
+    }
+    .modal.visible{display:block}
+    .modal-dialog{
+        max-width:880px;
+        margin:40px auto;
+        background:linear-gradient(180deg,#fff,#fafafa);
+        border-radius:14px;
+        padding:20px 20px 28px 20px;
+        position:relative;
+        box-shadow:0 18px 48px rgba(5,5,5,0.4);
+        max-height:86vh;
+        overflow:auto;
+    }
+    .close{
+        position:absolute;
+        right:14px;
+        top:12px;
+        font-size:22px;
+        background:transparent;
+        border:none;
+        color:var(--muted);
+        cursor:pointer;
+    }
+
+    .modal h2{
+        margin-top:6px;
+        margin-bottom:12px;
+        color:var(--accent);
+        text-align:center;
+        font-size:1.05rem;
+    }
+    .modal .content p{
+        margin-bottom:12px;
+        color:#222;
+        line-height:1.7;
+        text-align:justify;
+    }
+    .modal .flower-mini{
+        text-align:center;
+        margin:14px 0 6px;
+    }
+    .muted-note{color:var(--muted); font-size:0.9rem; margin-top:8px; text-align:center}
+
+    /* küçük ekranlar */
+    @media (max-width:760px){
+        .grid{grid-template-columns:1fr}
+        header .top{flex-direction:column; align-items:flex-start; gap:8px}
+    }
+</style>
+</head>
+<body>
+<div class="site">
+
+    <header>
+        <div class="top">
+            <div>
+                <h1>Katran Dergi</h1>
+                <div class="tag">Kırmızı karanfil ektik, katranın bağrına.</div>
+            </div>
+            <div style="text-align:right" class="tag"></div>
+        </div>
+
+        <nav aria-label="Ana menü">
+            <ul>
+                <li><a id="nav-home">Ana Sayfa</a></li>
+                <li><a id="nav-about">Hakkında</a></li>
+                <li><a id="nav-archive" href="#" title="Arşiv (hazırlanıyor)">Arşiv</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <h2 id="hero-title">Son Sayıyı Oku</h2>
+            <div style="display:flex;gap:12px;flex-direction:column;align-items:center;justify-content:center">
+                <button class="btn" id="open-pdf">Son Sayıyı Oku</button>
+                <div class="meta"></div>
+            </div>
+        </section>
+
+        <div class="flower" aria-hidden="true">
+            <img src="https://hizliresim.com/hcaythr"alt="Kırmızı karanfil">
+        </div>
+
+        <section class="grid" aria-label="Yazılar">
+            <article class="card" data-which="yaz1" tabindex="0">
+                <h3>Genç Tanrı'dan Kaçış</h3>
+                <p>Psikopolitika kitabı üzerine bir değerlendirme...</p>
+            </article>
+
+            <article class="card" data-which="yaz2" tabindex="0">
+                <h3>Sessiz Zaman</h3>
+                <p>İstibdat ve OHAL kavramları arasında, bir uçuk tarafından kurulan ilişki:)</p>
+            </article>
+        </section>
+
+        <section class="contact" id="contact-section" aria-labelledby="contact-title" style="margin-top:12px">
+            <h3 id="contact-title">İletişim</h3>
+            <p><strong>E-posta:</strong>katrandergi@gmail.com</p>
+            <div class="muted-note">Katkı veya eser gönderimi için yukarıdaki e-posta üzerinden ulaşabilirsiniz.</div>
+            <section class="collective" id="collective-section" aria-labelledby="collective-title" style="display:none; margin-top:12px;">
+    <h2 id="collective-title" style="color:var(--accent); text-align:center; margin-bottom:16px;">Kolektif</h2>
+    <div style="background:var(--card); padding:16px; border-radius:var(--radius); box-shadow:0 6px 16px rgba(0,0,0,0.06); max-width:640px; margin:auto;">
+        <p><strong>Genel Yayın Yönetmeni:</strong> Nuray YAY</p>
+        <p><strong>Editör:</strong> Nurcan Topal, Seval Tunç, İrem Karabacak</p>
+        <p><strong>Kapak Tasarımı:</strong> Uçuşkan Çelebi</p>
+        <p><strong>Dizgi-Mizanpaj:</strong> Nuray YAY, Serdar Erdoğmuş, Canan Geçgel, Elif İpek</section>
+    </div>
+
+<!-- Kolektif Sayfası -->
+<section class="collective" id="collective-section" style="display:none; margin-top:12px;">
+  <h2 style="text-align:center; margin-bottom:16px;">Kolektif</h2>
+  <div style="background:var(--card); padding:16px; border-radius:var(--radius); box-shadow:0 6px 16px rgba(0,0,0,0.06); max-width:640px; margin:auto;">
+      <p><strong>Genel Yayın Yönetmeni:</strong> Nuray YAY</p>
+      <p><strong>Editör:</strong> Nurcan Topal, Seval Tunç, İrem Karabacak</p>
+      <p><strong>Kapak Tasarımı:</strong> Uçuşkan Çelebi</p>
+      <p><strong>Dizgi-Mizanpaj:</strong> Nuray YAY, Serdar Erdoğmuş, Canan Geçgel, Elif İpek</p>
+  </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy;Katran Dergi
+    </footer>
+</div>
+
+<!-- Genel modal (yazılar için) -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <button class="close" aria-label="Kapat" id="modal-close">&times;</button>
+        <h2 id="modal-title">Başlık</h2>
+        <div class="content" id="modal-content"></div>
+    </div>
+</div>
+
+<!-- Hakkında modal -->
+<div id="about-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <button class="close" aria-label="Kapat" id="about-close">&times;</button>
+        <h2>KATRAN'A DAİR</h2>
+        <div class="content" style="padding-top:6px">
+            <p>Bu dergide elbette eleştiriler olacak. Ama bu, eleştirdiğimiz her şeyin zıttını savunduğumuz anlamına gelmez. Örneğin kapitalizmi sorguluyorsak, bu bizi komünist yapmaz. Çok kıymetli bir öğüt üzerinden yürümeye çalışıyoruz:</p>
+            <p style="font-style:italic; text-align:center; color:var(--muted);">“Bir şeyden şikâyet edeceksen, daha iyi bir alternatif de sunmalısın.”</p>
+            <p>Bu dergi, bir gruba ait olduğu için değil; siyah ile beyazın-siyah ve beyazdan kastımız keskin fikirler-savaşından yorulmuşların, gri olmaktan utanmaması için var. Çünkü gri olmak korkaklık değildir, kimliksizlik hiç değildir. Katran, her şeyden önce objektifliğe çağrıdır. Gözünü açmak isteyen herkese açıktır. En basit haliyle, hiçbir ideolojiye körü körüne bağlanmayıp doğruya doğru, yanlışa yanlış demek isteyenlerin yer alacağı bir sayfadır. Hem kim bilir, bu da biz \"gri\"lerin ideolojisidir.</p>
+
+            <div class="flower-mini"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Red_carnation.jpg" alt="Kırmızı karanfil" width="78"></div>
+
+            <h2 style="margin-top:8px; color:var(--accent); text-align:center; font-size:1rem">KATRAN'IN KARANFİL TANIMI</h2>
+
+            <p>Dergimizin simgesi olan kırmızı karanfil, yalnızca bir çiçek değil; tarihte de düşünce özgürlüğünün, dayanışma ruhunun ve umudun evrensel bir sembolü olmuştur. Bu yüzden onu hiçbir ideolojiyle kirletemeyiz-çünkü insanları kutuplaştıran her şey kirlidir- hiçbir ideolojinin tekelinde değerlendiremeyiz. Katran için kırmızı karanfil, güçsüz görünen fikirlerin bile bir araya geldiğinde nasıl güçlü bir sese dönüşebileceğinin ve karanlık dönemlerde dahi ışığın söndürülemeyeceğinin sembolüdür. İster sağcı, ister solcu, ister tüm kutuplardan yorulmuş olun; edebiyatın, sanatın ve özgür düşüncenin birleştirici gücüne inanan herkese açıktır. Karanfil düşünmeye davettir.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Gizli tam metin blokları (modal doldurmak için) -->
+<div id="yaz1" style="display:none">
+    <p>Kitabı okurken sorgulamalar, Byung-Chul Han'ın kullandığı iç panoptikon kavramıyla başladı.</p>
+
+    <p>Panoptikon, Foucault'un Gözetim Toplumu'nun bir parçasıdır. Bu da sistemin ulaşamadığı yer kalmadığı anlamına geliyor. Bir iç panoptikon ise pekâlâ kendimizi denetlememizi ve daha iyi bir ahlaka sahip olmamızı sağlar, değil mi? Değil. Bir iç panoptikon her hatanızda kafanıza vuran, sopası olan tanrı demektir. Dinler insanın hatasından dolayı genelde suçluluk duygusu içinde olup pişman olmasıyla ilişkiliyken bu tanrı, hatalarınızın mutlaka bedelini ödetir. Ve bu üstün bir ahlak sağlamaz, sonsuz bir tereddüttür yalnızca.</p>
+
+    <p>Foucault’nun tasvir ettiği disiplin toplumunun gardiyanı, dışarıdaydı; somut, görünür bir otoriteydi. Han ise, bu gardiyanın artık içimizde, kendi benliğimizin derinliklerine yerleştiğini söyler. Bu, gözetimin öznenin içselleştirilmesidir. Ancak bu içselleştirme, Kant’ın ahlaki otonomisinden radikal bir şekilde ayrılır. Kant için iç ses, evrensel ahlak yasasının rehberliğinde özgür bir seçim yapmamızı sağlardı. Oysa bu yeni içsel gardiyan, özgürlüğümüzü değil, kendi kendini optimize etme zorunluluğunu içselleştirmemizi sağlar. Bu, Deleuze ve Guattari’nin \"arzunun makineleşmesi\" kavramını akla getirir; arzularımız bile sistem tarafından üretilir ve yönlendirilir. Ve her arzumuz sistemi besler.</p>
+
+    <p>Peki bu \"sopası olan tanrı\"nın cezası nedir? Artık fiziksel değil, duygusaldır. Mark Fisher’ın \"hayaletli gerçekçilik\" olarak tarif ettiği şeyin tam kalbinde yatar: Görünmez bir şey tarafından vurulduğunuzu bilirsiniz, ama kimin veya neyin vurduğunu asla bilemezsiniz. Sosyal medya platformlarının algoritmaları, bu tanrının en kusursuz tapınaklarıdır. Her \"beğenilmeme\", her \"takip edilmeme\" hali, bu tanrının sessiz, dijital sopasının bir darbesidir. Aslında küçük bir sorun değildir. Yetersizlik hissini doruklara çıkarır ve bu durum depresyona kapı aralar. Biraz da aslında Hegel’in Köle-Efendi diyalektiğinin son aşamasıdır: Efendi artık dışarıda bir başkası değil, kendi içimizdeki \"ideal ben\" imajıdır ve biz, asla ona yetişemeyecek olan sürekli başarısız köleleriz.</p>
+
+    <p>Kitabı okurken \"bu sistem nasıl yıkılabilir? Yıkmaya gerek olmadan sistemin olumlu yönlerine odaklanmak mümkün mü?\" diye defalarca kez düşündüm. Bu noktada bir metafor kullanmak uygun geldi. Umarım yanılmıyorumdur. Şimdi zihninizde, ellerinizi kullanmadan yuvarlaklar çizin. Aynı yörüngede, üst üste yuvarlaklar. Bir zaman sonra o yörüngeden çıkamayacaksınız. Örneğin yuvarlak çizerken bir anda düz çizgi çizmek için kendinizi çok zorlayacaksınız. İşte bunun gibi zihin de bu içsel panoptikonun yörüngesine girmiştir. Sınırlar bellidir. Wittgenstein'ın dediği gibi, \"Dilin sınırları, dünyamın sınırlarıdır.\" Neoliberal psikopolitika ise bize yeni bir dil dayatır: \"Verimlilik\", \"esneklik\", \"girişimcilik\". Bu dilin sınırları içinde düşünmeye başladığımızda, tıpkı bir yuvarlak çizerken düz bir çizgiyi hayal edememek gibi, bu sistemin dışında bir varoluşu düşünemez hale geliriz. Bu, Marcuse’un \"tek boyutlu insan\"ının güncellenmiş, dijital bir versiyonudur. Sistem, Herbert Marcuse’un uyardığı gibi, bize eleştirel düşüncenin araçlarını değil, onun yerine geçecek \"positive vibes\" (olumlu titreşimler) ve \"self-care\" (öz bakım) rutinleri sunar; böylece gerçek bir muhalefet imkansız hale gelir.</p>
+
+    <p>Peki bu \"Tanrı\" nasıl alt edilebilir? Onun zayıf noktası, onu besleyen enerji kaynağıdır: Para ve onun dayattığı değerler dizisi. Jean Baudrillard'ın \"simülakrlar\" olarak adlandırdığı şey, bu değerlerin gerçekliğin yerini almasıdır. Gerçek dayanışma, simülakr dayanışmanın (örneğin, bir \"beğeni\" butonu) yerini almıştır.</p>
+
+    <p>Aslında neoliberal psikopolitika dediğimiz kapitalizmin yeni bir versiyonudur. Dolayısıyla komünizm gibi eski ideolojilerin bu yeni sisteme karşı gelmesi olanaksızdır. Kaldı ki yeni bir ideolojiye gerek var mı emin değilim. Çünkü sistem o kadar otonom ki yönettiğini sananlar bile bu tanrıya kulluk ediyor. Yine de çözüm üretmek adettendir. Para dedik. Evet, bizim para kazanma ihtiyacımızdan beslenir bu tanrı. Bu durumda aslında gönüllü insanlarla 'emeğin bedavalaştırılması' yoluna gitmek tanrıdan bizi bağımsızlaştıracaktır. Ücretsiz ve bağımsız hizmet vermek, tıpkı bir hayırsever gibi davranmak ve bunu en ilkel yöntemlerle yapmak gerekir. Ivan Illich’in \"şenlikli otonomi\" kavramına yakınsar; insanların kurumsal ve piyasa bağımlılığından kurtularak, birbirlerine dayalı topluluklar inşa etmesi. Sistem, her şeyi bir metaya, bir \"değişim değeri\"ne dönüştürerek ayakta durur. Emeğimizi bedavaya sunmak, onun bu temel dönüştürme mekanizmasını devre dışı bırakır. Bu, bir \"sembolik intihar\" değil, sembolik bir yeniden doğuştur. Yine bu şekilde sistemin bize tanımladığı 'zaman' kavramının dışına çıkarız. Çünkü sistem her dakikamıza bir fiyat etiketi biçer. Elbette bunun hayata geçirilebilir olmadığının farkındayım. Ancak aslında bu bir dayanışma projesi. Hem zamanında ortaya atılan birçok fikir hayata geçirilemez olarak görüldü. Amaç üç beş kişiyi bile olsa bu sistemden çekip bağımsız bir şekilde topluma kazandırmak. Kendim de dahil. Ama bir şey var: Sistem yıkılınca ya da biz dışına çıkınca ne olabilir? Bu sistemin yararları var(çağı antidepresan çağı yapması dışında tabi) ve bu yararları göz ardı etmek körü körüne anarşizm olur. Bu son soru, en önemli olanı. Çünkü her devrim, \"Peki sonrasında?\" sorusuyla yüzleşmek zorundadır. Evet, sistemin \"yararları\" var: İletişim, lojistik, tıbbi ilerlemeler... Ancak bu, bir tutsağın gardiyanının kendine sunduğu yemek ve barınaktan \"yararlanması\" gibidir. Bu \"yararlar\", bizi sistemin içinde tutmak için kullanılan araçlardır. Burada asıl soru şudur: Bu \"yararlar\"ın bedeli, ruhumuzun metalaşması mıdır?</p>
+
+    <p>\"Emeğin bedavalaştırılması\" fikri hayata geçirilemez görünüyor, çünkü biz hâlâ o yuvarlağın içinde düşünüyoruz. Sistemin bize dayattığı \"akıl\", her şeyin bir maliyet-fayda analizine tabi tutulmasını söyler. Oysa bu proje, bir \"akıl\" projesi değil, bir irade projesidir. Bu, Albert Camus'un \"absürt\"üne verilen bir cevap gibidir: Evren absürttür, sistem absürttür, ancak bu absürtlüğün karşısında isyan ederek, kendi değerlerimizi yaratırız. Ücretsiz dağıtılan bir dergi, bir doktorun karşılıksız hizmeti, bir tamircinin karşılıksız tamiratı bu saçma sisteme karşı bir dürüstlük eylemidir.</p>
+
+    <p>Peki ya yararı? Buradaki \"yarar\", sistemin tanımladığı anlamda (kâr, verimlilik, büyüme) asla ölçülemez. Buradaki yarar, içseldir. O \"sopası olan tanrı\"nın sesini bir anlığına susturabilmektir. O yuvarlak yörüngeden çıkıp, zihnimizde düz bir çizgi çizebilmektir. Bu yüzden gönüllülük esasına dayalı bir fikirdir.</p>
+
+    <p>Sonuç olarak, bu içsel Tanrı ile mücadele, bireysel bir mesele değil, kolektif bir direniş stratejisidir. Bu, Byung-Chul Han'ın psikopolitikasını çürütmez sadece onun ulaştığı umutsuz noktadan bir çıkış yolu ve bir \"yuvarlak yörüngeden çıkış\" önerisidir.</p>
+</div>
+
+<div id="yaz2" style="display:none">
+    <p>Tarih boyunca hükûmetler, kriz anlarında olağanüstü yetkiler talep etmiştir. Hepimizin bildiği OHAL'den söz ediyorum. Bugün bazı durumlar vardır ki, ne anayasal bir OHAL ilanı yapılır ne de yasal bir gerekçe sunulur. Fakat gündelik yaşam, yargı, medya ve toplumsal özgürlükler bir “olağanüstülük hali”ndeymiş gibi kısıtlanır. Bu, isimsiz bir olağanüstülük halidir. Ve bu durum, egemenliğin en net tanımlarından birini akla getirir:</p>
+
+    <p>\"Egemen olan, olağanüstü hale karar verendir.\" (Carl Schmitt)</p>
+
+    <p>Şimdi önemli gördüğüm bir noktaya değinmek istiyorum. Schmitt’e göre modern siyaset, sekülerleşmiş bir dindir. “Egemenlik”, “halk iradesi”, “anayasa” ve “OHAL” gibi kavramlar, yalnızca siyasi değil, aynı zamanda dini kökenli kavramlardır. Ortaçağ’da Tanrı adına hükmeden krallar, bugün “halk adına” hükmeden hükûmetlere dönüşmüştür. Ancak bu değişim yalnızca bir isim değişimidir. Çünkü egemen hâlâ aynıdır: Yasanın üstüne çıkabilen güç. Egemenlik, halkı değil yasayı kontrol edenin elindedir. Ve yasayı askıya alma yetkisi, yani OHAL, Tanrı’nın mucize yaratmasına benzer: Kuralın içinden konuşur, ama dilediğinde onun dışına çıkar.</p>
+
+    <p>Güvenlik vaadiyle olağanüstü rejim yaratılır. Bu aslında egemenliğin en köklü taktiklerindendir. Fakat görüyoruz ki oldukça eskimiştir. Çünkü OHAL ilanı, aynı zamanda bir kriz ilanıdır. Kriz ilanı ise iktidarın itibarına zarar verebilir.</p>
+
+    <p>Bu yüzden artık OHAL’in kendisi değil, hayaleti dolaşmaktadır: İstibdat.</p>
+
+    <p>Buradan sonrası biraz hayal ürünü gibi gelecektir çünkü tuhaf bir bağlantı var. İstibdat dediğimiz şey tek bir yöneticinin halkı baskı ile yönetmesidir. Ama bugünkü baskı ne tam görünürdür, ne de adlandırılır. Kurumlar hâlâ yerindedir ama işlevleri sönmüştür. Yargı vardır ama bağımsızlığı tartışmalıdır. Medya vardır ama sesi kısılmaya çalışılır. OHAL ise ancak ölçülebilir tehditlerde başvurulan bir uygulamadır. OHAL durumunda özgürlük ve hakların çok önemli bir bölümü kısıtlanır. Ancak bugün yaşanan şey; ne bu ölçülebilir tehditlere dayanır ne de açıkça isimlendirilir. Hükûmet, bir kriz ilan etmeksizin kriz hali uygular. Bu uygulama tabi ki olağanüstü hâlde olduğu kadar ağır değildir. Ama OHAL provası gibidir. İktidar artık kendi küçük OHAL'ini yaratmıştır. Bunu isimlendirmez çünkü bu bir kriz itirafı olur. Bu itiraf, özellikle de kriz bir doğal afet değil de yönetimin suçu olduğunda tehlikelidir. Geçmişe baktığımızda bahsettiğimiz durumlardan dolayı OHAL ilan eden hükûmet itibarsızlaşmıştır, muhalefetin eline koz geçmiştr ve beklendiği üzere yönetici değişmiştir.</p>
+
+    <p>Ancak istibdat denen OHAL provası stratejiktir. Çünkü gerçek bir OHAL durumunda yönetimi devralma potansiyeli olan muhalifler yok edilir. Tüm bunlardan sonra ilan edilen OHAL hükûmet için tehlikeli değildir. Artık anayasanın hükmünce yasa düzenleme hükûmetin elindedir ve işte bu, tam egemenliktir.  Bunu daha kısa anlatmam gerekirse: OHAL ilanı, iktidara hukuki meşruiyet kazandırırken, topluma da “kriz var” mesajı verir. Oysa modern otoriterlikler kriz itiraf etmek istemez. Krizin ismini koymadan, onun içeriğini yönetmeyi tercih eder. Çünkü isim koymak halkı harekete geçirebilir. Adını koyarsan düşmanı belirlemiş olursun; halk o düşmana karşı birleşebilir. Ama isim konmazsa, herkes yalnız kalır. Düşünün: Biri çıkıp \"Normal değil bu\" der fakat diğerleri görünür bir şey olmadığı için dikkate almaz. Böylece hükûmet, muhalifleri teker teker hedef alabilir. Bu, olağanüstü hâl tanımının sessiz ve parçalanmış bir versiyonudur.</p>
+
+    <p>Olağanüstü halin en tehlikeli biçimi, adının konmadığı istibdat zamanıdır. Umberto Eco, Ebedi Faşizm makalesinde "belirsizliğin iktidarı" diyerek bu duruma atıfta bulunmuştur. Dilerseniz o makaleyi inceleyebilirsiniz.</p>
+</div>
+
+<script>
+    // PDF butonu
+    document.getElementById('open-pdf').addEventListener('click', function(){
+        // Dropbox linkini yeni sekmede aç
+        window.open('https://www.dropbox.com/scl/fi/uglvzjh3xc5vj93qjj47d/Katran-Say-2-Eyl-l-2025-2-_compressed.pdf?rlkey=8g8w2jev975gctz1ng4qvwatp&st=ulx65k3j&', '_blank', 'noopener');
+    });
+
+    // modal kontrol: yazılar
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(title, sourceId){
+        modalTitle.textContent = title;
+        // içeriği klonla
+        const src = document.getElementById(sourceId);
+        modalContent.innerHTML = src.innerHTML;
+        modal.classList.add('visible');
+        modal.setAttribute('aria-hidden','false');
+        // kaydırma başa dönsün
+        modal.querySelector('.modal-dialog').scrollTop = 0;
+    }
+    function closeModal(){
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden','true');
+        modalContent.innerHTML = '';
+    }
+
+    cards.forEach(c=>{
+        c.addEventListener('click', ()=>{
+            const which = c.dataset.which;
+            if(which === 'yaz1') openModal("Genç Tanrı'dan Kaçış", 'yaz1');
+            if(which === 'yaz2') openModal("Sessiz Zaman", 'yaz2');
+        });
+        c.addEventListener('keypress', (e)=> { if(e.key==='Enter') c.click(); });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=> { if(e.target===modal) closeModal(); });
+
+    // Hakkında modal
+    const aboutBtn = document.getElementById('nav-about');
+    const aboutModal = document.getElementById('about-modal');
+    const aboutCloseBtn = document.getElementById('about-close');
+
+    aboutBtn.addEventListener('click', ()=> {
+        aboutModal.classList.add('visible');
+        aboutModal.setAttribute('aria-hidden','false');
+        aboutModal.querySelector('.modal-dialog').scrollTop = 0;
+    });
+    aboutCloseBtn.addEventListener('click', ()=> {
+        aboutModal.classList.remove('visible');
+        aboutModal.setAttribute('aria-hidden','true');
+    });
+    aboutModal.addEventListener('click', (e)=> { if(e.target === aboutModal) { aboutModal.classList.remove('visible'); aboutModal.setAttribute('aria-hidden','true'); } });
+
+    // Nav: İletişim menüsü kaydırma
+    document.getElementById('nav-contact').addEventListener('click', ()=> {
+        document.getElementById('contact-section').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Home link: kaydır başa
+    document.getElementById('nav-home').addEventListener('click', ()=> { window.scrollTo({top:0, behavior:'smooth'}); });
+
+    // Erişilebilirlik: ESC ile modal kapatma
+    document.addEventListener('keydown', (e)=> {
+        if(e.key === 'Escape') {
+            if(modal.classList.contains('visible')) closeModal();
+            if(aboutModal.classList.contains('visible')) { aboutModal.classList.remove('visible'); aboutModal.setAttribute('aria-hidden','true'); }
+            // Kolektif link
+const collectiveBtn = document.querySelector('a[href="#collective"]');
+
+collectiveBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    // Ana sayfa, hero ve grid gizle
+    document.querySelector('main').style.display = 'none';
+    // Kolektif bölümü göster
+    document.getElementById('collective-section').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// Eğer hash ile doğrudan erişim yapılırsa da çalışsın
+if(window.location.hash === '#collective'){
+    document.querySelector('main').style.display = 'none';
+    document.getElementById('collective-section').style.display = 'block';
+}
+
+// Kolektife döndükten sonra Home tıklayınca geri dön
+document.getElementById('nav-home').addEventListener('click', ()=>{
+    document.querySelector('main').style.display = 'block';
+    document.getElementById('collective-section').style.display = 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+});
+        }
+    });
+
+</script>
+</body>
+</html>
